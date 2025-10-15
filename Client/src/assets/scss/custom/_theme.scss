@@ -1,0 +1,18 @@
+:root {
+  --bs-primary: #eea343;
+  --bs-primary-rgb: 238, 163, 67;
+  --bs-body-bg: #f8f8fb;
+  --bs-body-color: #495057;
+  --bs-secondary-bg: #ffffff;
+  --bs-tertiary-bg: #f8f9fa;
+}
+
+// For dark mode (will only be used if explicitly enabled)
+[data-bs-theme="dark"] {
+  --bs-primary: #eea343;
+  --bs-primary-rgb: 238, 163, 67;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #a6b0cf;
+  --bs-secondary-bg: #2a3042;
+  --bs-tertiary-bg: #32394e;
+}

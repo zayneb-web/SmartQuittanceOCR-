@@ -1,0 +1,453 @@
+/* Print Styles for Documents */
+@media print {
+  /* Invoice-specific styles - Simplified */
+  #invoice-pdf-content {
+    padding: 40px !important;
+    margin: 20px !important;
+    margin-top: 30px !important;
+    margin-bottom: 30px !important;
+    margin-left: 25px !important;
+    margin-right: 25px !important;
+    background: white !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Invoice header spacing */
+  .invoice-title {
+    margin-bottom: 20px !important;
+  }
+
+  .invoice-title h4 {
+    font-size: 16px !important;
+    font-weight: bold !important;
+    margin: 0 !important;
+  }
+
+  .auth-logo {
+    margin-bottom: 15px !important;
+  }
+
+  .auth-logo img {
+    height: 35px !important;
+  }
+
+  /* Address sections spacing */
+  address {
+    margin-bottom: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  address strong {
+    font-size: 13px !important;
+    font-weight: bold !important;
+    color: #333 !important;
+    display: block !important;
+    margin-bottom: 5px !important;
+  }
+
+  /* Row spacing for invoice sections */
+  .row {
+    margin-bottom: 15px !important;
+  }
+
+  /* License summary section */
+  .py-2.mt-3 {
+    margin-top: 20px !important;
+    margin-bottom: 15px !important;
+    padding: 10px 0 !important;
+  }
+
+  .py-2.mt-3 h3 {
+    font-size: 14px !important;
+    font-weight: bold !important;
+    margin: 0 !important;
+    color: #333 !important;
+  }
+
+  /* Table styling for invoice */
+  .table-responsive {
+    overflow: visible !important;
+    margin-bottom: 15px !important;
+  }
+
+  .table {
+    width: 100% !important;
+    font-size: 11px !important;
+    border-collapse: collapse !important;
+    margin-bottom: 15px !important;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 8px !important;
+    border: 1px solid #ddd !important;
+    vertical-align: top !important;
+  }
+
+  .table th {
+    background-color: #f8f9fa !important;
+    font-weight: bold !important;
+    font-size: 11px !important;
+  }
+
+  .table-bordered th,
+  .table-bordered td {
+    border: 1px solid #000 !important;
+  }
+
+  /* Total section styling */
+  .table tbody tr:last-child td {
+    border-top: 2px solid #333 !important;
+    font-weight: bold !important;
+    font-size: 13px !important;
+  }
+
+  .table tbody tr:nth-last-child(2) td {
+    border-top: 1px solid #ddd !important;
+  }
+
+  .table tbody tr:nth-last-child(3) td {
+    border-top: 1px solid #ddd !important;
+  }
+
+  /* General spacing adjustments */
+  .mb-4,
+  .mb-5 {
+    margin-bottom: 12px !important;
+  }
+
+  .mb-3 {
+    margin-bottom: 10px !important;
+  }
+
+  .mb-2 {
+    margin-bottom: 6px !important;
+  }
+
+  .p-3 {
+    padding: 10px !important;
+  }
+
+  .p-2 {
+    padding: 6px !important;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 6px !important;
+    margin-top: 6px !important;
+  }
+
+  .small {
+    font-size: 10px !important;
+  }
+
+  .fs-5 {
+    font-size: 11px !important;
+  }
+
+  .fs-6 {
+    font-size: 10px !important;
+  }
+
+  .reglement-title h5 {
+    font-size: 13px !important;
+  }
+
+  .border {
+    border-width: 1px !important;
+  }
+
+  .border-dark {
+    border-color: #000 !important;
+  }
+
+  .text-muted {
+    color: #666 !important;
+  }
+
+  .table-sm th,
+  .table-sm td {
+    padding: 3px 4px !important;
+  }
+
+  .py-1 {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+
+  .mt-3 {
+    margin-top: 10px !important;
+  }
+
+  .pt-2 {
+    padding-top: 4px !important;
+  }
+
+  .pt-3 {
+    padding-top: 6px !important;
+  }
+
+  .my-2 {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mb-1 {
+    margin-bottom: 3px !important;
+  }
+
+  .mt-2 {
+    margin-top: 4px !important;
+  }
+
+  .p-1 {
+    padding: 3px !important;
+  }
+
+  .mb-0 {
+    margin-bottom: 0 !important;
+  }
+
+  .mt-0 {
+    margin-top: 0 !important;
+  }
+
+  .d-print-none {
+    display: none !important;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .no-page-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .table-responsive {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .table {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .row {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .col-md-3,
+  .col-md-4,
+  .col-md-6 {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Ensure signatures stay side by side */
+  .mt-3 .row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .mt-3 .col-md-6 {
+    flex: 0 0 50% !important;
+    width: 50% !important;
+    max-width: 50% !important;
+  }
+
+  /* Force all content to be visible */
+  #reglement-pdf-content,
+  #invoice-pdf-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Ensure proper spacing for signatures */
+  .border-top {
+    border-top-width: 1px !important;
+    border-top-style: solid !important;
+    border-top-color: #000 !important;
+  }
+
+  /* Optimize text wrapping */
+  p,
+  div,
+  span {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Ensure tables don't break */
+  table {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
+  /* Force inline display for certain elements */
+  .d-inline-block {
+    display: inline-block !important;
+  }
+
+  /* Ensure proper alignment */
+  .text-center {
+    text-align: center !important;
+  }
+
+  .text-end {
+    text-align: right !important;
+  }
+
+  /* Invoice-specific responsive adjustments */
+  .col-sm-6 {
+    width: 50% !important;
+    float: left !important;
+  }
+
+  .text-sm-end {
+    text-align: right !important;
+  }
+
+  /* Ensure proper spacing between sections */
+  hr {
+    margin: 15px 0 !important;
+    border: 1px solid #ddd !important;
+  }
+}
+
+/* Component Spacing Styles - For both screen and print */
+.component-spacing {
+  margin-bottom: 2rem !important;
+}
+
+.section-spacing {
+  margin-bottom: 1.5rem !important;
+}
+
+.subsection-spacing {
+  margin-bottom: 1rem !important;
+}
+
+/* Specific spacing for document sections */
+.reglement-title {
+  margin-bottom: 2rem !important;
+}
+
+.main-title-section {
+  margin-bottom: 2.5rem !important;
+}
+
+.beneficiary-info {
+  margin-bottom: 2rem !important;
+}
+
+.doit-a-section {
+  margin-bottom: 1.5rem !important;
+}
+
+.company-info {
+  margin-bottom: 2rem !important;
+}
+
+.premiums-table {
+  margin-bottom: 2rem !important;
+}
+
+.contract-details {
+  margin-bottom: 2rem !important;
+}
+
+.financial-details {
+  margin-bottom: 2rem !important;
+}
+
+.legal-text {
+  margin-bottom: 2rem !important;
+}
+
+.signatures-section {
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Additional spacing for better visual hierarchy */
+.border.rounded {
+  margin-bottom: 1.5rem !important;
+}
+
+.table-responsive {
+  margin-bottom: 1.5rem !important;
+}
+
+/* Print-specific spacing adjustments */
+@media print {
+  .component-spacing {
+    margin-bottom: 15px !important;
+  }
+
+  .section-spacing {
+    margin-bottom: 12px !important;
+  }
+
+  .subsection-spacing {
+    margin-bottom: 8px !important;
+  }
+
+  .reglement-title {
+    margin-bottom: 15px !important;
+  }
+
+  .main-title-section {
+    margin-bottom: 20px !important;
+  }
+
+  .beneficiary-info {
+    margin-bottom: 15px !important;
+  }
+
+  .doit-a-section {
+    margin-bottom: 12px !important;
+  }
+
+  .company-info {
+    margin-bottom: 15px !important;
+  }
+
+  .premiums-table {
+    margin-bottom: 15px !important;
+  }
+
+  .contract-details {
+    margin-bottom: 15px !important;
+  }
+
+  .financial-details {
+    margin-bottom: 15px !important;
+  }
+
+  .legal-text {
+    margin-bottom: 15px !important;
+  }
+
+  .signatures-section {
+    margin-top: 100px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .border.rounded {
+    margin-bottom: 12px !important;
+  }
+
+  .table-responsive {
+    margin-bottom: 12px !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "microservice-migration",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "mongoose": "^6.13.8",
+    "dotenv": "^16.0.3"
+  }
+}

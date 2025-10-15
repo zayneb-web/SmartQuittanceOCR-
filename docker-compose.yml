@@ -1,0 +1,259 @@
+#version: "3.8"
+
+services:
+  # Laravel License Microservice
+  laravel:
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile
+    container_name: laravel-service
+    ports:
+      - "8000:9000"
+    environment:
+      - APP_NAME=LicenseService
+      - APP_ENV=local
+      - APP_KEY=base64:evYKvHCbIwXEPdFFDYMcORjXOD97TKsl/vIPJA8Da28=
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8000
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=licence_db
+      - DB_USERNAME=laravel
+      - DB_PASSWORD=secret
+      - MAIL_HOST=${MAIL_HOST:-mailpit}
+      - MAIL_PORT=${MAIL_PORT:-1025}
+    volumes:
+      - ./laravel/src:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Express Backend Service
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: express-server
+    ports:
+      - "9000:9000"
+    environment:
+      - PORT=9000
+      - MONGO_URL=mongodb://mongodb:27017/admin-dashboard
+      - JWT_SECRET=your_jwt_secret_key_here
+      - JWT_EXPIRES_IN=24h
+      - NODE_ENV=development
+      # Email configuration - Use Gmail SMTP
+      - MAIL_HOST=smtp.gmail.com
+      - MAIL_PORT=587
+      - MAIL_USERNAME=rajhi.zeineb7@gmail.com
+      - MAIL_PASSWORD=ddzd vlzx ayto bnzq
+      - MAIL_ENCRYPTION=tls
+      - MAIL_FROM_ADDRESS=rajhi.zeineb7@gmail.com
+    volumes:
+      - ./server/src:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # API Gateway Service
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=development
+      - EXPRESS_SERVICE_URL=http://server:9000
+      - LICENSE_SERVICE_URL=http://laravel:9000
+    volumes:
+      - ./gateway/src:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - server
+      - laravel
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "81:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./laravel/src:/var/www/html
+    depends_on:
+      - gateway
+      - server
+      - laravel
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: licence_db
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "laravel",
+          "-psecret",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+
+  # MongoDB Database
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb-db
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: laravel
+      PMA_PASSWORD: secret
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Mailpit for email testing
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  #Client Frontend (Vite React App)
+  client-backoffice:
+    build:
+      context: ./Client
+      dockerfile: Dockerfile.alternative
+      args:
+        - VITE_API_URL=http://server:9000
+    ports:
+      - "3500:80"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=http://server:9000
+      - VITE_SOCKET_URL=http://localhost:9000
+      # Firebase Configuration (set these to your actual Firebase values)
+      - VITE_APP_APIKEY=your_firebase_api_key_here
+      - VITE_APP_AUTHDOMAIN=your_project.firebaseapp.com
+      - VITE_APP_DATABASEURL=https://your_project.firebaseio.com
+      - VITE_APP_PROJECTID=your_project_id
+      - VITE_APP_STORAGEBUCKET=your_project.appspot.com
+      - VITE_APP_MESSAGINGSENDERID=123456789
+      - VITE_APP_APPID=your_app_id
+      - VITE_APP_MEASUREMENTID=G-XXXXXXXXXX
+      # Authentication type (set to "fake" to use fake backend)
+      - VITE_APP_DEFAULTAUTH=fake
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+  #License Client (Next.js App)
+  license-client:
+    build:
+      context: ./LicenseClient
+      dockerfile: Dockerfile
+    container_name: license-client
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://server:9000
+      - NEXT_PUBLIC_LICENSE_SERVICE_URL=http://laravel:9000
+    depends_on:
+      - server
+      - laravel
+    networks:
+      - app-network
+
+  # Quittance Extractor Service (FastAPI Python App)
+  quittance-extractor:
+    build:
+      context: "./quittance extractor"
+      dockerfile: Dockerfile
+    container_name: quittance-extractor
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+      # Cloudinary Configuration (set these to your actual Cloudinary values)
+      - CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+      - CLOUDINARY_API_KEY=your_cloudinary_api_key
+      - CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+    volumes:
+      - "./quittance extractor:/app"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  mongodb_data:
